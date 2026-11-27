@@ -25,6 +25,7 @@ import InvestmentWorkspace from './pages/investing/InvestmentWorkspace';
 import InvestmentOverview from './pages/investing/InvestmentOverview';
 import InvestmentTransactions from './pages/investing/InvestmentTransactions';
 import InvestmentHoldings from './pages/investing/InvestmentHoldings';
+import DistributionsList from './pages/investing/DistributionsList';
 
 // import project styles
 import './styles/variables.css';
@@ -74,6 +75,7 @@ function AppLayout() {
                 <Route path="transactions" element={<InvestmentTransactions />} />
                 <Route path="holdings" element={<InvestmentHoldings />} />
               </Route>
+              <Route path="/investing/distributions" element={<DistributionsList />} />
               <Route
                 path="*"
                 element={<div className="p-4">Welcome to the dashboard</div>}

@@ -136,6 +136,8 @@ Paths use **underscores** in segment names. Trailing slashes differ by endpoint 
 
 Nested under an entry line; distinct from the setup **catalog** at `/resources/`.
 
+On a full event GET, each entry line’s `line_resources` is a list (possibly empty). Multiple resources per line are allowed (e.g. several inventory items on one COGS line).
+
 | Field | Notes |
 |-------|--------|
 | `description` | Required in UI; may be defaulted from a linked catalog item’s `name` |
@@ -212,6 +214,27 @@ Broker transactions accept `page_number` and `page_size` only (no date filters y
 | `accounts[]` | Linked chart accounts (`account_id`, `account_name`, `type` e.g. `HOLDINGS_CASH`); detail page only |
 
 Org-scoped via `X-Organization-Id`. Used by Investing → Investments UI. List sorts open first, then by name. Detail page (`InvestmentWorkspace`) loads `GET /investments/{id}` and shows header metadata plus **Accounts** and **People** sections using embedded `account_name` and `person_name`.
+
+### Distributions
+
+| Operation | Endpoint |
+|-----------|----------|
+| List | `GET /distribution/` |
+| Create detail | `POST /distribution/{distribution_id}/detail` |
+
+| Field | Notes |
+|-------|--------|
+| `resource` / `resource_id` | Linked INSTRUMENT catalog resource (includes `instrument.symbol`) |
+| `date_ex`, `date_record`, `date_payment`, `date_taxation` | ISO dates |
+| `is_posted` | On the distribution (not on details) |
+| `total_amount` | Sum of detail amounts |
+| `details[]` | Embedded components: `type`, `amount`, `distribution_id` |
+
+Detail `type` values: `CAPITAL_GAIN`, `CAPITAL_GAIN_DEDUCTIBLE`, `DIVIDENDS_ELIGIBLE`, `DIVIDENDS_NON_ELIGIBLE`, `FOREIGN_INCOME_*`, `INTEREST`, `NON_REPORTABLE`, `RETURN_OF_CAPITAL`, `UNCATEGORIZED`.
+
+Create-detail currently requires **both** path `{distribution_id}` and body `distribution_id`. Prefer keeping the path id (nested create) and dropping the body field once the schema allows. Until then the UI sends both with the same value.
+
+Org-scoped via `X-Organization-Id`. Used by Investing → Distributions: chevron expands details; Add detail opens a modal.
 
 Query parameters (GET only — no JSON body):
 

@@ -57,6 +57,7 @@ import {
   formatDateTime,
   formatEntryGroupType,
   formatEventType,
+  asLineResourceList,
 } from "./eventUtils";
 import { useAppDialog } from "../../hooks/useAppDialog";
 import ReorderButtons from "../../components/ReorderButtons";
@@ -541,7 +542,7 @@ export default function EventWorkspace() {
 
   const handleMoveLineResource = async (line, resource, direction) => {
     const swapped = swapAdjacentDisplayOrder(
-      line.line_resources,
+      asLineResourceList(line.line_resources),
       resource.id,
       direction
     );
@@ -619,7 +620,7 @@ export default function EventWorkspace() {
       mode: "add",
       resource: null,
       entryLineId: line.id,
-      displayOrder: nextDisplayOrder(line.line_resources),
+      displayOrder: nextDisplayOrder(asLineResourceList(line.line_resources)),
       defaults: getLineResourceDefaults(line),
     });
   };
@@ -1204,7 +1205,7 @@ function EntryLineRows({
   onDeleteLineResource,
   onMoveLineResource,
 }) {
-  const lineResources = line.line_resources ?? [];
+  const lineResources = asLineResourceList(line.line_resources);
   const hasLineResources = lineResources.length > 0;
   const showLineResourcesPanel = isExpanded && (hasLineResources || isEditable);
   const itemsMatch = lineResourcesMatchAmount(line);

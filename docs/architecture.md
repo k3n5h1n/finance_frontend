@@ -67,7 +67,7 @@ Routes are declared in `App.jsx`. Navigation structure is duplicated in `src/dat
 | Setup | `/setup/organizations`, `/setup/people`, `/setup/accounts`, `/setup/resources`, `/setup/external-data` |
 | Accounting | `/accounting/events`, `/accounting/events/:eventId`, `/accounting/account-history`, `/accounting/suppliers` |
 | Reports | `/accounting/reports/income-statement`, `/accounting/reports/balance-sheet`, `/accounting/reports/inventory` |
-| Investing | `/investing/investments`, `/investing/investments/:investmentId` |
+| Investing | `/investing/investments`, `/investing/investments/:investmentId`, `/investing/distributions` |
 
 ## Organization context
 

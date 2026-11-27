@@ -25,7 +25,7 @@ Event
 ### Reading data
 
 - **List:** `GET /accounting/events/` — shallow rows with `entries_start`, `entries_end`, `status`, etc. Supports filters and pagination (see [API handling](./api-handling.md#events-list-filters)).
-- **Workspace:** `GET /accounting/events/{id}` — full nested tree with embedded account/supplier stubs on lines
+- **Workspace:** `GET /accounting/events/{id}` — full nested tree with embedded account/supplier stubs on lines. An entry line may have multiple `line_resources` (e.g. several inventory items on one COGS line).
 
 ### Posting
 

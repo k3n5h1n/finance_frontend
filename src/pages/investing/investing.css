@@ -35,3 +35,29 @@
 .investment-section-table th {
   vertical-align: middle;
 }
+
+.distribution-toggle {
+  color: inherit;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.distribution-toggle:hover {
+  color: var(--color-primary, var(--bs-primary));
+}
+
+.distribution-details-panel {
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  background-color: var(--color-bg-muted, var(--bs-tertiary-bg));
+  border-top: 1px solid var(--color-border, var(--bs-border-color));
+}
+
+.distribution-details-table th {
+  font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+  .distribution-details-panel {
+    padding-left: 1rem;
+  }
+}

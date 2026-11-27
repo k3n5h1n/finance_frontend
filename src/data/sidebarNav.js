@@ -54,6 +54,7 @@ const sideBarNav = [
     icon: "bi bi-menu-button-wide",
     children: [
       { label: "Investments", icon: "bi bi-circle", href: "/investing/investments" },
+      { label: "Distributions", icon: "bi bi-circle", href: "/investing/distributions" },
       { label: "Accounts", icon: "bi bi-circle", href: "#" },
       { label: "Shares", icon: "bi bi-circle", href: "#" },
       { label: "Allocation", icon: "bi bi-circle", href: "#" },

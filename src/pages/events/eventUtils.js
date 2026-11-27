@@ -10,6 +10,18 @@ export function sortByDisplayOrder(items) {
 }
 
 /**
+ * Normalize entry-line `line_resources` to a list.
+ * API returns an array (possibly empty); null/undefined become [].
+ * A bare object is treated as a one-item list for resilience.
+ */
+export function asLineResourceList(value) {
+  if (value == null) return [];
+  if (Array.isArray(value)) return value;
+  if (typeof value === "object") return [value];
+  return [];
+}
+
+/**
  * Default Transactions list order: Starts desc, then description asc.
  * Client-side on the current page until the list API supports sort params.
  */
@@ -86,7 +98,7 @@ export function applyLineResourceReorder(event, entryLineId, swappedResources) {
         if (line.id !== entryLineId) return line;
 
         const line_resources = sortByDisplayOrder(
-          (line.line_resources ?? []).map((resource) =>
+          asLineResourceList(line.line_resources).map((resource) =>
             updates.has(resource.id)
               ? { ...resource, ...updates.get(resource.id) }
               : resource
@@ -288,7 +300,9 @@ export function normalizeEventTree(event) {
       ...entry,
       entry_lines: sortByDisplayOrder(entry.entry_lines).map((line) => ({
         ...line,
-        line_resources: sortByDisplayOrder(line.line_resources),
+        line_resources: sortByDisplayOrder(
+          asLineResourceList(line.line_resources)
+        ),
       })),
     })),
   }));
@@ -341,14 +355,14 @@ export function getLineResourceDefaults(line) {
 }
 
 export function getLineResourcesTotal(line) {
-  return (line.line_resources ?? []).reduce(
+  return asLineResourceList(line.line_resources).reduce(
     (sum, resource) => sum + (resource.extended_amount ?? 0),
     0
   );
 }
 
 export function lineResourcesMatchAmount(line) {
-  const resources = line.line_resources ?? [];
+  const resources = asLineResourceList(line.line_resources);
   if (resources.length === 0) return true;
 
   const lineAmount = getLineAmount(line);

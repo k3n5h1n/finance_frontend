@@ -7,3 +7,9 @@ export const INVESTMENTS_API = {
   DETAIL: (id) => `${API_BASE}/investments/${id}`,
   BROKER_TRANSACTIONS: (id) => `${API_BASE}/investments/${id}/broker_transactions`,
 };
+
+export const DISTRIBUTIONS_API = {
+  LIST: `${API_BASE}/distribution/`,
+  CREATE_DETAIL: (distributionId) =>
+    `${API_BASE}/distribution/${distributionId}/detail`,
+};
