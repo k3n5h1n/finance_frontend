@@ -162,7 +162,7 @@ Reports → Account History:
 
 Income statement passes both dates; balance sheet passes `end_date` only.
 
-Account History keeps `account`, `start_date`, and `end_date` in the URL (informational URLs) and passes them to `getAccountHistory`. Event links use `state: { fromAccountHistory: true }` so the workspace Back link returns to Account History with those params intact.
+Account History keeps `account`, `start_date`, `end_date`, `sort_order`, `page_number`, and `page_size` in the URL (informational URLs) and passes them to `getAccountHistory`. Event links use `state: { fromAccountHistory: true }` so the workspace Back link returns to Account History with those params intact.
 
 Events list / Account History → event detail:
 

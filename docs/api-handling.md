@@ -158,6 +158,18 @@ On a full event GET, each entry line’s `line_resources` is a list (possibly em
 | Balance sheet    | `GET /accounting/reports/balance_sheet/`    |
 | Inventory on-hand | `GET /accounting/reports/inventory/`       |
 
+### Account history
+
+`GET /accounts/{id}/history` — org-scoped. Query params:
+
+| Param | Notes |
+|-------|--------|
+| `start_date`, `end_date` | Optional ISO dates |
+| `page_number`, `page_size` | Paginated envelope (`results`, `total_count`, `total_pages`); API default page size 20 |
+| `sort_order` | `ASCENDING` or `DESCENDING` (UI always sends; default `DESCENDING`) |
+
+UI: Accounting → Account History (`AccountHistory.jsx`) keeps these in the URL with `ListPagination`.
+
 ### Resources (setup catalog)
 
 | Operation | Endpoint |

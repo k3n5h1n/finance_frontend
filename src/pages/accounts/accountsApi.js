@@ -1,5 +1,6 @@
 import { ACCOUNTS_API } from "./apiConfig";
 import { orgFetch } from "../../utils/orgRequest";
+import { normalizePaginatedListResponse } from "../../utils/paginatedList";
 
 function normalizeAccountsResponse(data) {
   if (Array.isArray(data)) return data;
@@ -27,6 +28,20 @@ function formatApiError(data) {
   if (Array.isArray(data.detail)) {
     return data.detail
       .map((item) => item?.msg ?? item?.message ?? JSON.stringify(item))
+      .join("; ");
+  }
+  if (data.messages?.query) {
+    return Object.entries(data.messages.query)
+      .map(([field, msgs]) =>
+        `${field}: ${Array.isArray(msgs) ? msgs.join(", ") : msgs}`
+      )
+      .join("; ");
+  }
+  if (data.messages?.json) {
+    return Object.entries(data.messages.json)
+      .map(([field, msgs]) =>
+        `${field}: ${Array.isArray(msgs) ? msgs.join(", ") : msgs}`
+      )
       .join("; ");
   }
   if (data.message) return data.message;
@@ -62,18 +77,12 @@ export async function getAccount(organizationId, id) {
   return data;
 }
 
-function normalizeHistoryResponse(data) {
-  if (Array.isArray(data)) return data;
-  if (Array.isArray(data?.history)) return data.history;
-  if (Array.isArray(data?.results)) return data.results;
-  if (Array.isArray(data?.data)) return data.data;
-  return [];
-}
-
 export async function getAccountHistory(organizationId, accountId, options = {}) {
   const params = new URLSearchParams();
   if (options.start_date) params.set("start_date", options.start_date);
   if (options.end_date) params.set("end_date", options.end_date);
+  // Always send sort_order (ASCENDING | DESCENDING); API defaults to DESCENDING.
+  params.set("sort_order", options.sort_order || "DESCENDING");
   if (options.page_number != null) {
     params.set("page_number", String(options.page_number));
   }
@@ -93,7 +102,7 @@ export async function getAccountHistory(organizationId, accountId, options = {})
     );
   }
 
-  return normalizeHistoryResponse(data);
+  return normalizePaginatedListResponse(data, ["results", "history", "data"]);
 }
 
 export async function createAccount(organizationId, payload) {

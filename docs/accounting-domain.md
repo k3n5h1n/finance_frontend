@@ -73,12 +73,13 @@ Auto-create: adding an entry when no group exists creates a primary entry group 
 
 ### Account history
 
-`GET /accounts/{id}/history` with optional query params:
+`GET /accounts/{id}/history` query params:
 
-- `start_date`, `end_date`
-- `page_number`, `page_size` (API ready; UI not paginated yet)
+- `start_date`, `end_date` — optional ISO dates
+- `page_number`, `page_size` — paginated envelope (`results`, `total_count`, `total_pages`)
+- `sort_order` — `ASCENDING` or `DESCENDING` (UI always sends; API default `DESCENDING`)
 
-Rows include running balance, event link, posted flag.
+Rows include running balance, event link, posted flag. Account History keeps filters/pagination/sort in the URL and uses `ListPagination` like events.
 
 ## Reports
 
@@ -172,7 +173,6 @@ Accounting line resources may optionally set `resource_id` to a catalog resource
 ## Future backend features (UI hooks ready or planned)
 
 - `posted_only` on reports — implemented in UI
-- Account history pagination — query params in `getAccountHistory`, no list UI yet
 - Paginated lists (suppliers, accounts, resources, etc.) — reuse `ListPagination` + `normalizePaginatedListResponse` (events list is the reference)
 - Own vs children balance on reports — API may add; UI shows rolled-up only today
 - Cashflow statement — follow same report pattern as income/balance sheet
